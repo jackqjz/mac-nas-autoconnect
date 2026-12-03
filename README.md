@@ -1,8 +1,8 @@
 # Mac NAS 自动连接
 
-员工请使用管理员提供的一页说明。首次在访达连接公司的 SMB 共享，并在钥匙串中记住自己的密码。安装程序可以从 [v2.2.0 发布页](https://github.com/jackqjz/mac-nas-autoconnect/releases/tag/v2.2.0) 下载。
+员工请使用管理员提供的一页说明。首次在访达连接公司的 SMB 共享，并在钥匙串中记住自己的密码。安装程序可以从 [v2.3.0 发布页](https://github.com/jackqjz/mac-nas-autoconnect/releases/tag/v2.3.0) 下载。
 
-在终端运行安装文件，传入公司提供的配置文件路径，随后按提示输入自己的 NAS 登录名。
+在终端运行安装文件，传入公司提供的配置文件路径，安装器会从当前 Mac 用户已挂载的指定 SMB 共享中识别 NAS 登录名。若共享未挂载、挂载记录无法识别或出现多个不同账号，安装器会提示手动输入。
 
 ```sh
 /bin/bash ~/Downloads/install-nas.command "/path/to/company-nas.conf"

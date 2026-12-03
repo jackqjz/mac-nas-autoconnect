@@ -18,7 +18,15 @@ if [[ ! $host =~ $ipv4 || ! $router =~ $ipv4 || ! $nas_mac =~ $mac || ! $router_
     printf '网络配置格式无效。\n' >&2; exit 1
 fi
 nas_user=${2:-}
-if [[ -z "$nas_user" ]]; then read -r -p '请输入你自己的 NAS 登录名（由管理员分配）：' nas_user; fi
+if [[ -z "$nas_user" ]]; then
+    if nas_user=$(LC_ALL=C /sbin/mount -t smbfs | LC_ALL=C /usr/bin/awk \
+            -v target="$host/$share" -v owner="$(/usr/bin/id -un)" -f "$SOURCE/mounted-user.awk"); then
+        printf '已识别访达连接此共享盘的 NAS 账号：%s\n' "$nas_user"
+    else
+        printf '未能确定此共享盘的 NAS 账号，请填写你在访达登录时使用的账号。\n'
+        read -r -p '请输入你自己的 NAS 登录名（由管理员分配）：' nas_user
+    fi
+fi
 if [[ -z "$nas_user" || ${#nas_user} -gt 32 || "$nas_user" = *[!a-zA-Z0-9_.-]* ]]; then
     printf '登录名限 1–32 个英文字母、数字、点、横线或下划线。\n' >&2; exit 1
 fi
@@ -32,7 +40,7 @@ for name in mount-share network-listener reconnect.sh uninstall.sh control.sh; d
 done
 printf '%s %s %s %s %s\n' "$host" "$nas_mac" "$router" "$router_mac" "$share" > "$BASE/network.conf"
 printf '%s\n' "$nas_user" > "$BASE/username"
-printf '%s\n' '2.2.0' > "$BASE/version"
+printf '%s\n' '2.3.0' > "$BASE/version"
 /bin/rm -f "$BASE/retry-state" "$BASE/retry-after"
 # plutil writes paths without interpolating them into XML or shell code.
 /usr/bin/plutil -create xml1 "$PLIST.new"

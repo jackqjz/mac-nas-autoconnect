@@ -28,7 +28,7 @@ with tarfile.open(fileobj=buffer, mode='w:gz') as archive:
 payload = buffer.getvalue()
 digest = hashlib.sha256(payload).hexdigest()
 header = '''#!/bin/bash
-# Company NAS Auto Connect 2.2.0. No sudo, no password in this installer.
+# Company NAS Auto Connect 2.3.0. No sudo, no password in this installer.
 set -euo pipefail
 umask 077
 if [[ "$(/usr/bin/uname -s)" != Darwin || "$EUID" = 0 ]]; then
